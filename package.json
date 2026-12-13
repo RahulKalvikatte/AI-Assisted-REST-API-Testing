@@ -1,0 +1,19 @@
+{
+  "name": "ai-assisted-rest-api-testing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "test": "npm run test:crud && npm run test:boundary",
+  "test:crud": "newman run collections/restful-booker.postman_collection.json -e environments/qa.postman_environment.json --folder \"CRUD and Negative Tests\" --delay-request 200 -r cli,htmlextra --reporter-htmlextra-export reports/crud-test-report.html",
+  "test:boundary": "newman run collections/restful-booker.postman_collection.json -e environments/qa.postman_environment.json --folder \"Boundary Value Tests\" -d test-data/boundary-test-data.csv --delay-request 200 -r cli,htmlextra --reporter-htmlextra-export reports/boundary-test-report.html"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
