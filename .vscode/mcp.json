@@ -1,0 +1,12 @@
+
+{
+    "servers": {
+        "restful-booker-testing": {
+            "type": "stdio",
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/mcp/server.mjs"
+            ]
+        }
+    }
+}
